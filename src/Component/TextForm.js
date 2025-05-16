@@ -69,7 +69,7 @@ export default function TextForm(props) {
 
     <div className="container my-3" style={{color: props.mode=== 'dark'?'white':'black'}}>
       <h2>Your text summary</h2>
-      <p>{text.split(" ").length} words and {text.length} characters</p>
+      <p>{text.split(" ").filter((element)=>{return element.length!==0}).length} words and {text.length} characters</p>
       <p>{0.008 * text.split(" ").length} Minutes read</p>
       <h3>preview</h3>
       <p>{text.length>0?text:"Enter something in the textbox about to preview here"}</p>
