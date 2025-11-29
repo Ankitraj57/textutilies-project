@@ -1,15 +1,15 @@
 
 import './App.css';
-// import About from './Component/About';
+import About from './Component/About';
 import Navbar from './Component/Navbar';
 import TextForm from './Component/TextForm';
 import React, { useState } from 'react';
 import Alert from './Component/Alert';
-// import {
-//   BrowserRouter as Router,
-//   Routes,
-//   Route,
-// } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+} from "react-router-dom";
 
 
 function App() {
@@ -40,21 +40,16 @@ function App() {
   }
   return (
     <>
-      {/* <Router> */}
-    <Navbar title="TextUtils"  mode={mode} toggleMode={toggleMode}/>
-    <Alert alert={alert}/>
-    <div className="container my-3">
-      {/* <Routes>
-        <Route  exact path="/about" element={<About />} />
-      </Routes> */}
-      {/* <Routes>
-        <Route exact path="/" element={<TextForm showAlert={showAlert} heading="Enter the text to analyze below" mode={mode}/>} />
-      </Routes> */}
-      <TextForm showAlert={showAlert} heading="Enter the text to analyze below" mode={mode}/>
-    </div>
-    {/* </Router> */}
-
-    {/* <Navbar/> */}
+    <Router>
+      <Navbar title="TextUtils" mode={mode} toggleMode={toggleMode} aboutText="About" />
+      <Alert alert={alert} />
+      <div className="container my-3">
+        <Routes>
+          <Route path="/about" element={<About  mode={mode}/>} />
+          <Route path="/" element={<TextForm showAlert={showAlert} heading="Try TextUtils - Word Counter, Character Counter, Remove extra Spaces" mode={mode} />} />
+        </Routes>
+      </div>
+    </Router>
     </>
   );
 }
